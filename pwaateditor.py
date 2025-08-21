@@ -377,6 +377,8 @@ class SettingsEditor:
                     
                     textList = self.textList[i]
                     comboBox = Combobox(frame, values=textList, state=state)
+                    if self.values[i] >= len(textList):
+                        self.values[i] = 0
                     comboBox.set(textList[self.values[i]])
                     comboBox.grid(row=(y*2)+1, column=x, padx=padx)
                     self.comboBoxes.append(comboBox)
